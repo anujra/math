@@ -1,11 +1,18 @@
 # Piedmont Math Tutoring
 
-Static site for Piedmont Math Tutoring, hosted on Cloudflare Pages from `anujra/math` and live at
-**https://www.piedmontmath.com**.
+Static site for Piedmont Math Tutoring, built from `anujra/math` and served at two addresses:
+
+- **https://www.piedmontmath.com** (Cloudflare Pages)
+- **https://anujra.github.io/math/** (GitHub Pages)
+
+Both serve the same files from `main`; neither redirects to the other.
 
 - `index.html`: the page
 - `assets/styles.css`, `assets/script.js`: styles, mobile menu and inquiry form
-- `.nojekyll`: left over from GitHub Pages hosting; Cloudflare ignores it
+- `.nojekyll`: tells GitHub Pages to serve the files as they are; Cloudflare ignores it
+
+Asset paths in `index.html` must stay relative (`assets/...`, not `/assets/...`), because the
+GitHub Pages copy lives under `/math/`.
 
 The inquiry form posts to [Web3Forms](https://web3forms.com). Submissions are emailed to the
 address the access key in `index.html` was created with. To change the address, create a new
@@ -13,7 +20,7 @@ key there and replace the `access_key` value.
 
 ## Publishing changes
 
-Every push to `main` redeploys the site, usually within a minute:
+Every push to `main` redeploys both copies, usually within a minute:
 
 ```bash
 git add -A
@@ -46,8 +53,9 @@ Everything is in the Cloudflare account for anujra@gmail.com.
 - **Redirect rule** (Rules → Redirect Rules): requests matching `http*://piedmontmath.com/*`
   get a 301 to `https://www.piedmontmath.com/${2}`, keeping the query string.
 
-GitHub Pages is turned off for the repository, so `https://anujra.github.io/math/` no longer
-serves the site.
+- **GitHub Pages:** repository **Settings → Pages**, Source **Deploy from a branch**, branch
+  **main**, folder **/ (root)**, no custom domain. Leave the custom domain empty and don't add a
+  `CNAME` file: either one makes `anujra.github.io/math/` redirect to that domain.
 
 ## Preview locally
 
